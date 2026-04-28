@@ -1,17 +1,30 @@
 {
-  "name": "uni-tech-021-temp",
+  "name": "uni-tech-021",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:push": "prisma db push",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.mjs",
+    "storage:init": "node scripts/init-supabase-storage.mjs",
+    "vercel-build": "prisma migrate deploy && prisma generate && next build",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@prisma/client": "^6.18.0",
+    "@supabase/supabase-js": "^2.105.1",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.2.3",
+    "lucide-react": "^1.12.0",
     "next": "16.2.4",
+    "prisma": "^6.18.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

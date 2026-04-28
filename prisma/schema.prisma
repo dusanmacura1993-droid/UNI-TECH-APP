@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ResidentialCommunity {
+  id          String                @id @default(cuid())
+  address     String
+  pib         String                @unique
+  mb          String                @unique
+  chargeInfo  String
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  attachments CommunityAttachment[]
+  workOrders  WorkOrder[]
+}
+
+model CommunityAttachment {
+  id          String               @id @default(cuid())
+  communityId String
+  kind        CommunityAssetKind
+  bucket      String
+  storagePath String
+  fileName    String
+  mimeType    String
+  createdAt   DateTime             @default(now())
+  community   ResidentialCommunity @relation(fields: [communityId], references: [id], onDelete: Cascade)
+
+  @@index([communityId, kind])
+}
+
+model WorkOrder {
+  id            String               @id @default(cuid())
+  communityId   String
+  contactPerson String
+  phone         String
+  issue         String
+  status        WorkOrderStatus      @default(OPEN)
+  isCompleted   Boolean              @default(false)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  community     ResidentialCommunity @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  completion    WorkOrderCompletion?
+
+  @@index([communityId, isCompleted])
+  @@index([status, isCompleted])
+}
+
+model WorkOrderCompletion {
+  id                String                 @id @default(cuid())
+  workOrderId       String                 @unique
+  executorName      String
+  material          String
+  amountCharged     String
+  completionSummary String
+  finishedAt        DateTime
+  createdAt         DateTime               @default(now())
+  workOrder         WorkOrder              @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+  attachments       CompletionAttachment[]
+}
+
+model CompletionAttachment {
+  id           String              @id @default(cuid())
+  completionId String
+  bucket       String
+  storagePath  String
+  fileName     String
+  mimeType     String
+  createdAt    DateTime            @default(now())
+  completion   WorkOrderCompletion @relation(fields: [completionId], references: [id], onDelete: Cascade)
+
+  @@index([completionId])
+}
+
+enum CommunityAssetKind {
+  PHOTO
+  CONTRACT
+}
+
+enum WorkOrderStatus {
+  OPEN
+  ON_HOLD
+  IMPOSSIBLE
+}
