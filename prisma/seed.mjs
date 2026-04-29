@@ -11,11 +11,11 @@ async function main() {
   await prisma.user.upsert({
     where: { email },
     update: {
-      name: "UNI-TECH Admin",
+      name: "UNI-TEH Admin",
       passwordHash,
     },
     create: {
-      name: "UNI-TECH Admin",
+      name: "UNI-TEH Admin",
       email,
       passwordHash,
     },
