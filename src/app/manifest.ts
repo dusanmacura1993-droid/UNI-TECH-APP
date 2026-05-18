@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "UNI-TECH 021",
-    short_name: "UNI-TECH",
+    name: "UNI-TEH 021",
+    short_name: "UNI-TEH",
     description: "Stambene zajednice, nalozi i istorija radova na jednom mestu.",
     start_url: "/",
     display: "standalone",
